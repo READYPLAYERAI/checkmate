@@ -4,6 +4,16 @@ Fork of [`TrianguloY/URLCheck`](https://github.com/TrianguloY/URLCheck) maintain
 [`READYPLAYERAI`](https://github.com/READYPLAYERAI/URLCheck).
 All work here is unofficial and unrelated to the upstream author.
 
+## Local machine setup (already done)
+
+* Android SDK: `/home/b/Android/Sdk` (`platforms/android-36`, `build-tools/36.0.0`).
+  `ANDROID_HOME=/opt/android-sdk` is stale on this box — don't rely on it.
+* `local.properties` (gitignored, machine-local) contains
+  `sdk.dir=/home/b/Android/Sdk`.
+* Build with **JDK 17**: `JAVA_HOME=/usr/lib/jvm/java-17-openjdk`.
+  The default `java` on PATH is 27 and must not be used for AGP builds.
+* Verified: `./gradlew assembleDebug` → `app/build/outputs/apk/debug/URLCheck-3.5-debug.apk`.
+
 ## Remotes
 
 | remote     | url                                  | push |
@@ -79,12 +89,13 @@ upstream PR.
 ## Building
 
 * Requires **JDK 17** (`sourceCompatibility`/`targetCompatibility` in
-  `app/build.gradle`). A newer JDK can break the Android Gradle Plugin —
+  `app/build.gradle`). A newer JDK breaks the Android Gradle Plugin —
   check before reporting build failures.
-* Gradle wrapper: `9.5.0`, AGP-driven, `compileSdk 36` / `minSdk 19`.
-* Debug: `./gradlew assembleDebug`
+* Gradle wrapper: `9.5.0`, `compileSdk 36` / `minSdk 19`.
+* Debug: `JAVA_HOME=/usr/lib/jvm/java-17-openjdk ./gradlew assembleDebug`
 * Release: `./gradlew assembleRelease` — needs a signing keystore; keep it and
-  its passwords **outside** this repo.
+  its passwords **outside** this repo (`~/.config/` or similar), referenced via
+  `local.properties` / env vars, never committed.
 
 GitHub Actions are disabled by default on forks. If you enable them, the
 workflows inherited from upstream (`alpha`, `release`, `assets-updater`,
