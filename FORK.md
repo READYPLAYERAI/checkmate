@@ -1,8 +1,12 @@
-# Personal fork of URLCheck
+# checkmate — personal fork of URLCheck
 
 Fork of [`TrianguloY/URLCheck`](https://github.com/TrianguloY/URLCheck) maintained by
-[`READYPLAYERAI`](https://github.com/READYPLAYERAI/URLCheck).
+[`READYPLAYERAI`](https://github.com/READYPLAYERAI/checkmate).
 All work here is unofficial and unrelated to the upstream author.
+
+Repo name (`checkmate`) is intentionally decoupled from the upstream project name
+and the Android app id (`com.trianguloy.urlchecker`). Renaming the repo does not
+affect the fork network or the app id.
 
 ## Local machine setup (already done)
 
@@ -18,7 +22,7 @@ All work here is unofficial and unrelated to the upstream author.
 
 | remote     | url                                  | push |
 | ---------- | ------------------------------------ | ---- |
-| `origin`   | `git@github.com:READYPLAYERAI/URLCheck.git` | yes  |
+| `origin`   | `git@github.com:READYPLAYERAI/checkmate.git` | yes  |
 | `upstream` | `git@github.com:TrianguloY/URLCheck.git`     | **blocked** (`no_push`) |
 
 Push to `upstream` is deliberately disabled so commits can never be aimed at
